@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STUMPED — Cricket Trivia</title>
+    <meta
+      name="description"
+      content="Test your cricket knowledge with 10 timed multiple-choice questions."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true">
+      <div class="atmosphere__glow"></div>
+      <div class="atmosphere__pitch"></div>
+    </div>
+
+    <main class="app">
+      <!-- Start Screen -->
+      <section id="screen-start" class="screen screen--start is-active" aria-labelledby="brand">
+        <div class="hero">
+          <p class="brand" id="brand">STUMPED</p>
+          <h1 class="hero__headline">How well do you know the game?</h1>
+          <p class="hero__support">
+            10 questions. 15 seconds each. No second chances.
+          </p>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary" id="btn-start">
+              Play now
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiz Screen -->
+      <section id="screen-quiz" class="screen screen--quiz" aria-live="polite" hidden>
+        <header class="quiz-bar">
+          <div class="quiz-bar__meta">
+            <span class="quiz-bar__progress" id="progress-label">1 / 10</span>
+            <span class="quiz-bar__score" id="score-label">Score: 0</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-track__fill" id="progress-fill"></div>
+          </div>
+          <div
+            class="timer"
+            id="timer"
+            role="timer"
+            aria-label="Time remaining"
+          >
+            <svg class="timer__ring" viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="timer__track" cx="24" cy="24" r="20" />
+              <circle class="timer__value" id="timer-ring" cx="24" cy="24" r="20" />
+            </svg>
+            <span class="timer__count" id="timer-count">15</span>
+          </div>
+        </header>
+
+        <div class="question-block">
+          <p class="question-block__label" id="category-label">Cricket</p>
+          <h2 class="question-block__text" id="question-text"></h2>
+        </div>
+
+        <div class="options" id="options" role="group" aria-label="Answer choices"></div>
+      </section>
+
+      <!-- Results Screen -->
+      <section id="screen-results" class="screen screen--results" hidden>
+        <div class="results">
+          <p class="brand brand--sm">STUMPED</p>
+          <h2 class="results__title" id="results-title">Innings complete</h2>
+          <p class="results__score">
+            <span class="results__number" id="final-score">0</span>
+            <span class="results__of">/ 10</span>
+          </p>
+          <p class="results__message" id="results-message"></p>
+          <ul class="results__breakdown" id="results-breakdown" aria-label="Question breakdown"></ul>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary" id="btn-restart">
+              Play again
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
